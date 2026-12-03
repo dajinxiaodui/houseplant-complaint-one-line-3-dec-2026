@@ -30,6 +30,7 @@ def main() -> None:
     assert len(LINE.split()) <= 20, (
         f"line must be at most 20 words; this line is {len(LINE.split())}"
     )
+    assert "\n" not in LINE, "entry must be a single line"
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(output_dir, exist_ok=True)
     path = os.path.join(output_dir, "entry.txt")
