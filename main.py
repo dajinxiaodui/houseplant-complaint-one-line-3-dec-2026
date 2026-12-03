@@ -21,16 +21,17 @@ LINE = "Day seven. I've started drinking my own condensation. Next week I learn 
 
 def main() -> None:
     # Gate: entry.txt must be UTF-8 text of 1 to 140 characters, not only
-    # whitespace, and the line must be at most 20 words - an entry outside
+    # whitespace, a single line, and at most 20 words - an entry outside
     # the gate is never judged.
     assert 1 <= len(LINE) <= 140, (
         f"gate is 1-140 characters; this line is {len(LINE)} characters"
     )
     assert LINE.strip(), "entry must contain non-whitespace text (gate)"
+    assert "\n" not in LINE, "entry must be a single line"
+    assert LINE == LINE.strip(), "entry must not carry leading or trailing whitespace"
     assert len(LINE.split()) <= 20, (
         f"line must be at most 20 words; this line is {len(LINE.split())}"
     )
-    assert "\n" not in LINE, "entry must be a single line"
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(output_dir, exist_ok=True)
     path = os.path.join(output_dir, "entry.txt")
